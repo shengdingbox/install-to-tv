@@ -149,6 +149,42 @@ keyPassword=******
 
 ---
 
+## 持续集成 / 发布（GitHub Actions）
+
+工作流文件：`.github/workflows/build.yml`，**仅手动触发**。
+
+**触发**：仓库 → Actions → 左侧 `Build & Release` → `Run workflow`，可填：
+
+| 输入 | 说明 |
+| --- | --- |
+| `version_name` | 版本名，如 `1.18`；留空用 `app/build.gradle.kts` 里的值 |
+| `version_code` | versionCode（整数），如 `19`；留空同上 |
+| `draft` | 发布成草稿（不公开） |
+| `prerelease` | 标记为预发布 |
+| `update_version_json` | 是否顺带把 `version.json` 提交回 `main`（应用内更新兜底用，默认开） |
+
+**它做什么**：装 JDK 17 + Android SDK → 跑 48 个单元测试 → 构建 Release APK →
+读 APK 里的实际 versionName/versionCode → 命名成 `install-to-tv-<版本>.apk` →
+上传为 Artifact → 建/更新 Release（tag 为 `v<版本>`）→ 可选地把 `version.json` 推回 `main`。
+
+**签名用 Secrets**（仓库 Settings → Secrets and variables → Actions，全部可选）：
+
+| Secret | 说明 |
+| --- | --- |
+| `KEYSTORE_BASE64` | 你的 keystore 文件内容：`base64 -w0 release.jks` |
+| `KEYSTORE_PASSWORD` | keystore 口令 |
+| `KEY_ALIAS` | key 别名 |
+| `KEY_PASSWORD` | key 口令（不填则用 `KEYSTORE_PASSWORD`） |
+
+工作流会用它们生成 `keystore.properties`（该文件已被 `.gitignore` 忽略，不会入库）。
+**没有配这些 Secrets 时**：仍会跑测试并构建，但只产出**未签名** APK 并作为 Artifact 保留，不会创建 Release
+（未签名的包装了也没用），同时会在运行日志里给出 warning。
+
+> 想本地跑一次同样的流程验证：`gradle :app:assembleRelease -PversionCode=99 -PversionName=9.9-test`，
+> 版本号会被命令行的 `-P` 覆盖。
+
+---
+
 ## 权限与网络访问
 
 声明的权限：

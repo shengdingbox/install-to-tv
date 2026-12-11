@@ -9,6 +9,10 @@ plugins {
 //   storePassword=******
 //   keyAlias=******
 //   keyPassword=******
+// 版本号可被命令行覆盖（CI 用）：gradle :app:assembleRelease -PversionCode=19 -PversionName=1.18
+val versionCodeOverride = (findProperty("versionCode") as String?)?.toIntOrNull()
+val versionNameOverride = findProperty("versionName") as String?
+
 val keystorePropertiesFile = rootProject.file("keystore.properties")
 val keystoreProperties = Properties().apply {
     if (keystorePropertiesFile.exists()) {
@@ -24,8 +28,8 @@ android {
         applicationId = "com.tv.adbinstall"
         minSdk = 21
         targetSdk = 28
-        versionCode = 18
-        versionName = "1.17"
+        versionCode = versionCodeOverride ?: 18
+        versionName = versionNameOverride ?: "1.17"
     }
 
     signingConfigs {
