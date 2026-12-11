@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adb_state_fail">当前状态：未获取，请按下方说明操作</string>
+    <string name="adb_state_none">当前状态：未获取 ADB 权限（未连接目标设备）</string>
+    <string name="adb_state_ready">当前状态：已获得 ADB 权限，可直接安装</string>
+    <string name="app_name">隔空装</string>
+    <string name="check_update">检查更新</string>
+    <string name="choose">2. 选择 APK 文件</string>
+    <string name="connect">1. 连接设备</string>
+    <string name="files_hint">方向键选择，确定键进入目录；选中 APK 后按确定即用 ADB 安装</string>
+    <string name="get_adb_perm">获取 ADB 权限</string>
+    <string name="install">3. 开始安装（ADB）</string>
+    <string name="install_fail">安装失败（退出码 %1$d）。</string>
+    <string name="install_ok">安装完成。</string>
+    <string name="local">本地安装（免 ADB）</string>
+    <string name="log_label">日志</string>
+    <string name="no_apk">尚未选择 APK</string>
+    <string name="offline">设备离线：请确认电视已开启开发者选项和 USB/网络调试。</string>
+    <string name="pair_addr_hint">配对地址 IP:端口</string>
+    <string name="pair_button">配对并连接</string>
+    <string name="pair_code_hint">配对码</string>
+    <string name="pair_title">Android 11+ 无线调试（需要配对码）</string>
+    <string name="push_help">"手机和电视要连同一个 WiFi / 路由器。
+上传的文件会保存到 /sdcard/AdbInstaller，
+传完回到「文件目录」进该目录即可直接安装。"</string>
+    <string name="push_state_off">服务未启动</string>
+    <string name="push_state_on">服务运行中，等待手机上传 …</string>
+    <string name="push_title">手机扫码，或在浏览器打开下面的地址上传文件</string>
+    <string name="scan_help">"扫描会逐个探测 1-254 地址的 5555 端口，约 3-10 秒。
+找到的地址点一下即可连接它的 ADB，之后「文件目录」里选 APK 就会装到那台设备。
+目标设备需已打开「网络调试 / 无线调试」。"</string>
+    <string name="scan_idle">未扫描。点上面的按钮，找出同一网段里开了调试的设备</string>
+    <string name="scan_manual_connect">连接</string>
+    <string name="scan_manual_hint">手动填电视 IP:端口，如 192.168.5.4:38943</string>
+    <string name="scan_port_label">端口</string>
+    <string name="scan_start">扫描局域网设备</string>
+    <string name="selected">已选择：%1$s（%2$s）</string>
+    <string name="settings_help">"使用说明：
+1. 目标设备需先打开「开发者选项 → USB 调试 / 网络调试」。
+2. 目标地址填 127.0.0.1:5555 = 本机（在电视上自己装）；填电视的 IP:5555 = 连接那台电视（手机给电视装）。
+3. 点上面按钮，本应用会用内置 adb 连接目标设备。
+4. 目标设备弹出「允许 USB 调试吗」时，勾选“始终允许”并确定，然后再点一次按钮。
+5. 状态变绿后，到「文件目录」选 APK 即可安装到目标设备。"</string>
+    <string name="subtitle">选择 APK，通过 adb 安装到电视 / 设备</string>
+    <string name="tab_files">文件目录</string>
+    <string name="tab_files_short">文件</string>
+    <string name="tab_push">推送文件</string>
+    <string name="tab_push_short">推送</string>
+    <string name="tab_scan">搜索设备</string>
+    <string name="tab_scan_short">搜索</string>
+    <string name="tab_settings">设置</string>
+    <string name="target_hint">目标地址（IP:端口）：127.0.0.1:5555 = 本机，填电视 IP:5555 = 连那台电视</string>
+    <string name="title">ADB 安装器</string>
+    <string name="unauthorized">设备未授权：请在电视上勾选“始终允许此计算机”并点“确定”，然后重试。</string>
+    <string name="update_checking">正在检查更新 …</string>
+    <string name="update_failed">检查更新失败：网络不通或加速地址不可用</string>
+    <string name="update_found">发现新版本，正在下载 …</string>
+    <string name="update_idle">当前版本</string>
+    <string name="update_is_latest">已是最新版本</string>
+    <string name="welcome">"就绪。
+手机给电视装：先到「搜索设备」扫到电视并连接，再到「文件目录」选 APK。
+电视本机装：目标地址填 127.0.0.1:5555，点“获取 ADB 权限”，再到「文件目录」选 APK。"</string>
+</resources>

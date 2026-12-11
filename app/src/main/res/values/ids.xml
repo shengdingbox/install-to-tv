@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="btnCheckUpdate" />
+    <item type="id" name="btnGetAdb" />
+    <item type="id" name="btnManualConnect" />
+    <item type="id" name="btnPair" />
+    <item type="id" name="btnScan" />
+    <item type="id" name="btnTabFiles" />
+    <item type="id" name="btnTabPush" />
+    <item type="id" name="btnTabScan" />
+    <item type="id" name="btnTabSettings" />
+    <item type="id" name="editManualTarget" />
+    <item type="id" name="editPairCode" />
+    <item type="id" name="editPairTarget" />
+    <item type="id" name="editScanPort" />
+    <item type="id" name="editTarget" />
+    <item type="id" name="imgQr" />
+    <item type="id" name="listFiles" />
+    <item type="id" name="listScan" />
+    <item type="id" name="panelFiles" />
+    <item type="id" name="panelPush" />
+    <item type="id" name="panelScan" />
+    <item type="id" name="panelSettings" />
+    <item type="id" name="scrollFiles" />
+    <item type="id" name="scrollLog" />
+    <item type="id" name="scrollScan" />
+    <item type="id" name="tabBar" />
+    <item type="id" name="textAdbState" />
+    <item type="id" name="textFilesHint" />
+    <item type="id" name="textLog" />
+    <item type="id" name="textPath" />
+    <item type="id" name="textPushState" />
+    <item type="id" name="textPushUrl" />
+    <item type="id" name="textScanState" />
+    <item type="id" name="textUpdateState" />
+</resources>
