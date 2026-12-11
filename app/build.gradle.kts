@@ -31,8 +31,8 @@ android {
         applicationId = "com.tv.adbinstall"
         minSdk = 21
         targetSdk = 28
-        versionCode = versionCodeOverride ?: 18
-        versionName = versionNameOverride ?: "1.17"
+        versionCode = versionCodeOverride ?: 19
+        versionName = versionNameOverride ?: "1.18"
     }
 
     signingConfigs {

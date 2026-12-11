@@ -6,7 +6,7 @@
 所以整台电视只有这一个 App 就能完成「连接调试 → 选 APK → 安装」的全过程。
 
 - 包名：`com.tv.adbinstall`
-- 版本：1.17（versionCode 18）
+- 版本：1.18（versionCode 19）
 - 最低支持：Android 5.0（API 21），targetSdk 28
 - 界面：横屏/竖屏自适应，遥控器方向键 + 确定键即可全程操作
 
