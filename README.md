@@ -49,27 +49,29 @@
 ## 目录结构
 
 ```
-app/src/main/java/com/tv/adbinstall/
-├── MainActivity.java     4 个页签的界面与流程编排
-├── AdbRunner.java        内置 adb 的释放/执行、devices 输出判定、连接重试
-├── LanScanner.java       网段扫描、单端口探测、配对后 30000-45999 端口发现
-├── UpdateChecker.java    版本检查与下载（本仓库 Releases / version.json，多镜像兜底）
-├── HttpFileServer.java   推送文件用的 HTTP 服务（上传页、multipart、/files JSON、端口回退）
-├── UploadPage.java       上传页 HTML
-├── QrPainter.java        上传地址二维码（4 模块白边 + 整数缩放）
-├── Util.java             版本比较、目标地址规范化、体积格式化等纯函数
-└── ApkProvider.java      content:// 提供缓存里的 APK 给系统安装器
+app/src/main/java/com/tv/adbinstall/          ← 业务代码：Kotlin
+├── MainActivity.kt       4 个页签的界面与流程编排
+├── AdbRunner.kt          内置 adb 的释放/执行、devices 输出判定、连接重试
+├── LanScanner.kt         网段扫描、单端口探测、配对后 30000-45999 端口发现
+├── UpdateChecker.kt      版本检查与下载（本仓库 Releases / version.json，多镜像兜底）
+├── HttpFileServer.kt     推送文件用的 HTTP 服务（上传页、multipart、/files JSON、端口回退）
+├── UploadPage.kt         上传页 HTML
+├── QrPainter.kt          上传地址二维码（4 模块白边 + 整数缩放）
+├── Util.kt               版本比较、目标地址规范化、体积格式化等纯函数
+└── ApkProvider.kt        content:// 提供缓存里的 APK 给系统安装器
 
-app/src/main/java/io/nayuki/qrcodegen/   二维码编码库（第三方，见下方“第三方”）
+app/src/main/java/io/nayuki/qrcodegen/   二维码编码库（第三方，Java 源码，见下方“第三方”）
 app/src/main/assets/adb                  内置的 ARM 静态 adb
-app/src/test/java/com/tv/adbinstall/     48 个自动化测试
+app/src/test/java/com/tv/adbinstall/     48 个自动化测试（JUnit + Robolectric）
 ```
 
 ---
 
 ## 构建
 
-需要 JDK 17 与 Android SDK（compileSdk 34、build-tools 35+）。
+需要 JDK 17、Android SDK（compileSdk 34、build-tools 35+）。
+业务代码是 **Kotlin**（`org.jetbrains.kotlin.android` 2.1.20，Gradle 会自动下载），
+只有第三方二维码库 `io.nayuki.qrcodegen` 保持 Java 源码。
 
 ```bash
 # 本地开发（无签名配置时 release 产出未签名包）
